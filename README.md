@@ -1,1 +1,1 @@
-# bim-web-projesi
+# web-tasarim-projesi
