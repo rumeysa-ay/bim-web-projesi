@@ -1,0 +1,1065 @@
+/* Ekranın kenarlarındaki varsayılan boşlukları sıfırlıyoruz */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Kırmızı Sabit Üst Şerit (Yönergedeki 20px kuralı) */
+.ust-uyari {
+    height: 20px;
+    background-color: #ff0000; /* Kırmızı */
+    color: #ffffff; /* Beyaz yazı */
+    text-align: center;
+    font-size: 11px;
+    line-height: 20px;
+    position: fixed; /* Sayfayı kaydırsak da hep en üstte kalır */
+    top: 0;
+    width: 100%;
+    z-index: 9999; /* Her şeyin önünde dursun */
+    font-weight: bold;
+}
+
+/* BİM Kurumsal Mavi Menü Çubuğu */
+header {
+    background-color: #0056a4; /* BİM Mavisi */
+    color: white;
+    position: fixed;
+    top: 20px; /* Kırmızı şeridin hemen altından başlasın */
+    width: 100%;
+    z-index: 999;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.header-icerik {
+    display: flex;
+    justify-content: space-between; /* Logoyu sola, menüyü sağa yaslar */
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 20px;
+}
+
+.logo h1 {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    list-style: none; /* Yanlardaki noktaları kaldırır */
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none; /* Alt çizgiyi kaldırır */
+    padding: 10px 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* Fareyle menü linklerine gelince renk hafifçe değişsin */
+nav ul li a:hover, nav ul li a.aktif {
+    background-color: #003d75;
+    border-radius: 4px;
+}
+
+/* Hero (Vitrin) Alanı Tasarımı */
+.hero-alan {
+    background: linear-gradient(135deg, #0056a4, #003d75);
+    color: white;
+    text-align: center;
+    padding: 100px 20px; /* İç boşluk */
+    margin-top: 74px; /* Menünün altında kalmaması için üst boşluk */
+}
+
+.hero-icerik h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.hero-icerik p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0.9;
+}
+
+/* Yönlendirme Butonu (BİM Kırmızısı) */
+.hero-buton {
+    display: inline-block;
+    background-color: #ff0000;
+    color: white;
+    text-decoration: none;
+    padding: 12px 30px;
+    font-weight: bold;
+    border-radius: 25px;
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.hero-buton:hover {
+    background-color: #cc0000;
+    transform: translateY(-2px); /* Fareyle gelince hafif yukarı zıplama efekti */
+}
+
+/* Ana İçerik ve Kartlar Alanı (Grid Yapısı) */
+.ana-icerik {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.kartlar-grup {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Yan yana 3 eşit sütun oluşturur */
+    gap: 30px; /* Kartların arasındaki boşluk */
+}
+
+.kart {
+    background-color: #f8f9fa;
+    padding: 30px;
+    border-radius: 8px;
+    border-top: 4px solid #0056a4; /* Kartın üstüne mavi ince çizgi */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.kart:hover {
+    transform: translateY(-5px); /* Kartın üzerine gelince havaya kalkma efekti */
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.kart h3 {
+    color: #0056a4;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.kart p {
+    color: #555;
+    line-height: 1.6;
+}
+
+/* --- YENİ EKLENEN KISIM: Footer (Alt Bilgi) Tasarımı --- */
+footer {
+    background-color: #222222; /* Koyu gri/siyah tonu */
+    color: #ffffff;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 50px;
+    font-size: 14px;
+    border-top: 4px solid #ff0000; /* BİM Kırmızısı ince üst çizgi */
+}
+
+.footer-icerik p {
+    margin-bottom: 8px;
+    opacity: 0.8;
+}
+
+.footer-icerik p strong {
+    color: #0056a4; /* İsmin ve numaran BİM mavisinde parlasın */
+}
+
+/* Telefon ekranları için (Mobil Uyum - Responsive) */
+@media (max-width: 768px) {
+    .kartlar-grup {
+        grid-template-columns: 1fr; /* Mobilde kartlar alt alta tek sıra olur */
+    }
+    .hero-icerik h2 {
+        font-size: 28px;
+    }
+}
+/* Hakkımızda ve Diğer İçerik Sayfaları İçin Genel Tasarım */
+.sayfa-icerik {
+    max-width: 900px;
+    margin: 120px auto 50px auto; /* Menünün altında kalmaması için üstten 120px boşluk */
+    padding: 0 20px;
+}
+
+.hakkimizda-kutu {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border-left: 5px solid #0056a4; /* Sol tarafa BİM mavisi şık bir dikey şerit */
+}
+
+.hakkimizda-kutu h2 {
+    color: #0056a4;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.hakkimizda-kutu .cizgi {
+    width: 60px;
+    height: 4px;
+    background-color: #ff0000; /* Başlığın altına BİM kırmızısı kısa çizgi */
+    margin-bottom: 25px;
+}
+
+.hakkimizda-kutu h3 {
+    color: #003d75;
+    font-size: 20px;
+    margin: 25px 0 10px 0;
+}
+
+.hakkimizda-kutu p {
+    color: #444444;
+    line-height: 1.8;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+/* Ürünler Sayfası Başlık Düzeni */
+.urunler-baslik {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.urunler-baslik h2 {
+    color: #0056a4;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.urunler-baslik .cizgi {
+    width: 60px;
+    height: 4px;
+    background-color: #ff0000;
+    margin: 0 auto 15px auto;
+}
+
+.urunler-baslik p {
+    color: #666666;
+    font-size: 16px;
+}
+
+/* Ürün Kartları Grid Düzeni (Yan yana 4 Ürün) */
+.urun-izgara {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.urun-kart {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    overflow: hidden;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.urun-kart:hover {
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    transform: translateY(-3px);
+}
+
+/* Geçici Şık Görsel Alanı */
+.urun-gorsel-alan {
+    height: 180px;
+    background-color: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.gorsel-yok {
+    color: #0056a4;
+    font-weight: bold;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.urun-detay {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.urun-detay h4 {
+    color: #333333;
+    font-size: 16px;
+    margin-bottom: 8px;
+    height: 40px; /* Başlıkların aynı hizada durması için sabit yükseklik */
+    overflow: hidden;
+}
+
+.urun-detay p {
+    color: #777777;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    flex-grow: 1;
+}
+
+/* Fiyat Alanı ve BİM Kırmızısı Etiket */
+.fiyat-alan {
+    text-align: right;
+}
+
+.fiyat {
+    display: inline-block;
+    background-color: #ff0000;
+    color: #ffffff;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 15px;
+}
+
+/* Ekran küçüldüğünde (Tablet ve Telefon için Mobil Uyum) */
+@media (max-width: 992px) {
+    .urun-izgara {
+        grid-template-columns: repeat(2, 1fr); /* Tabletlerde 2'li sıra */
+    }
+}
+
+@media (max-width: 576px) {
+    .urun-izgara {
+        grid-template-columns: 1fr; /* Telefonlarda tekli sıra */
+    }
+}
+/* Kurumsal Sayfası Özel Tasarımı */
+.kurumsal-kutu {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.kurumsal-kutu h2 {
+    color: #0056a4;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.kurumsal-kutu .cizgi {
+    width: 60px;
+    height: 4px;
+    background-color: #ff0000;
+    margin-bottom: 25px;
+}
+
+.ust-metin {
+    font-size: 17px;
+    color: #555555;
+    line-height: 1.6;
+    margin-bottom: 35px;
+    font-style: italic;
+}
+
+/* İlke Maddelerinin Düzeni */
+.ilke-maddeleri {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.ilke-kart {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+    border-right: 4px solid #e0e0e0;
+    transition: 0.3s;
+}
+
+.ilke-kart:hover {
+    border-right-color: #ff0000; /* Fareyle gelince sağ kenar BİM kırmızısı olsun */
+    transform: translateX(5px); /* Hafif sağa kayma efekti */
+}
+
+.ilke-no {
+    font-size: 32px;
+    font-weight: bold;
+    color: #0056a4; /* Büyük numaralar BİM mavisi */
+    line-height: 1;
+}
+
+.ilke-detay h5 {
+    color: #333333;
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.ilke-detay p {
+    color: #666666;
+    font-size: 14px;
+    line-height: 1.6;
+}
+/* İletişim Sayfası İki Sütunlu Düzen */
+.iletisim-container {
+    display: flex;
+    gap: 40px;
+}
+
+.iletisim-form-alan {
+    flex: 2; /* Form alanı daha geniş olsun */
+    background-color: #ffffff;
+    padding: 35px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.iletisim-bilgi-alan {
+    flex: 1; /* Bilgiler alanı daha dar olsun */
+    background-color: #f8f9fa;
+    padding: 35px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border-top: 4px solid #0056a4;
+}
+
+.iletisim-form-alan h2, .iletisim-bilgi-alan h3 {
+    color: #0056a4;
+    margin-bottom: 10px;
+}
+
+.iletisim-form-alan .cizgi, .iletisim-bilgi-alan .cizgi {
+    width: 60px;
+    height: 4px;
+    background-color: #ff0000;
+    margin-bottom: 20px;
+}
+
+/* Form Elemanlarının Tasarımı */
+.iletisim-formu {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.form-grup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-grup label {
+    font-weight: bold;
+    color: #333333;
+    font-size: 14px;
+}
+
+.form-grup input, .form-grup textarea {
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+/* Kutulara tıklanınca kenarlık BİM mavisi olsun */
+.form-grup input:focus, .form-grup textarea:focus {
+    border-color: #0056a4;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 86, 164, 0.2);
+}
+
+/* Form Gönder Butonu (BİM Kırmızısı) */
+.form-buton {
+    background-color: #ff0000;
+    color: white;
+    border: none;
+    padding: 14px;
+    font-weight: bold;
+    font-size: 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form-buton:hover {
+    background-color: #cc0000;
+}
+
+/* İletişim Bilgi Kartları */
+.bilgi-kart {
+    margin-bottom: 20px;
+}
+
+.bilgi-kart h5 {
+    color: #333333;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.bilgi-kart p {
+    color: #666666;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Mobilde İki Sütun Alt Alta Gelsin */
+@media (max-width: 768px) {
+    .iletisim-container {
+        flex-direction: column;
+    }
+}
+/* Resimlerin Kart İçine Kusursuz Sığması İçin Ekstra Stil */
+.urun-resim {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Resmi bozmadan kutunun içine sığdırır */
+    padding: 10px;
+}
+/* Ana Sayfa Yeni Tasarım CSS Kodları */
+.no-padding {
+    padding: 0 !important;
+    max-width: 100% !important;
+}
+
+/* Hero (Büyük Karşılama) Alanı */
+.hero-alan {
+    position: relative;
+    width: 100%;
+    height: 450px;
+    overflow: hidden;
+}
+
+.hero-resim {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Resmin üzerine koyu bir katman koyarak yazıların okunmasını sağlıyoruz */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 86, 164, 0.6); /* BİM Mavisi tonlarında şeffaf katman */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero-overlay h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero-overlay p {
+    font-size: 18px;
+    margin-bottom: 25px;
+    max-width: 600px;
+}
+
+.hero-buton {
+    background-color: #ff0000;
+    color: white;
+    padding: 12px 28px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: 0.3s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.hero-buton:hover {
+    background-color: #cc0000;
+    transform: translateY(-2px);
+}
+
+/* Afişler Bölümü */
+.afisler-bolumu {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.afis-baslik {
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+.afis-baslik h3 {
+    color: #0056a4;
+    font-size: 28px;
+}
+
+.afis-baslik .cizgi {
+    width: 80px;
+    height: 4px;
+    background-color: #ff0000;
+    margin: 15px auto;
+}
+
+.afis-galeri {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.afis-kart {
+    background-color: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: 0.3s;
+    flex: 1;
+    max-width: 450px;
+}
+
+.afis-kart:hover {
+    transform: translateY(-5px);
+}
+
+.afis-kart img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    border: 1px solid #eee;
+}
+
+.afis-kart h4 {
+    margin-top: 15px;
+    color: #333;
+    font-size: 16px;
+}
+
+/* Ekran küçülünce afişler alt alta gelsin */
+@media (max-width: 768px) {
+    .hero-alan {
+        height: 300px;
+    }
+    .hero-overlay h2 {
+        font-size: 24px;
+    }
+    .afis-galeri {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+/* İletişim Sayfası Harita Düzeni */
+.iletisim-kapsayici {
+    display: flex;
+    gap: 40px;
+    margin-top: 30px;
+}
+
+.iletisim-form-alan {
+    flex: 1.2;
+}
+
+.iletisim-bilgi-alan {
+    flex: 0.8;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.harita-cerceve {
+    width: 100%;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Ekran küçülünce harita ve form alt alta gelsin */
+@media (max-width: 768px) {
+    .iletisim-kapsayici {
+        flex-direction: column;
+    }
+}
+/* --- MODERN İLETİŞİM FORMU TASARIMI --- */
+
+/* Formun arka planını şık bir beyaz kutu yapar ve gölge ekler */
+.iletisim-form-alan form {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Form grupları arasındaki boşluğu düzenler */
+.form-grup {
+    margin-bottom: 20px;
+}
+
+/* Yazı etiketlerini kalınlaştırır ve renklerini netleştirir */
+.form-grup label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333333;
+    font-size: 14px;
+}
+
+/* Input ve Textarea alanlarını modernleştirir */
+.form-grup input, 
+.form-grup textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    transition: all 0.3s ease; /* Tıklayınca yumuşak renk değişimi için */
+}
+
+/* Kullanıcı kutuya tıkladığında (Focus) BİM Mavisi çerçeve çıkarma */
+.form-grup input:focus, 
+.form-grup textarea:focus {
+    border-color: #0056a4;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 86, 164, 0.15);
+}
+
+.btn-gonder {
+    background-color: #ed1c24; /* BİM Kırmızısı */
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%; /* Butonu form genişliğinde tam kaplar, çok daha estetik durur */
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    box-shadow: 0 3px 6px rgba(237, 28, 36, 0.2);
+}
+
+.btn-gonder:hover {
+    background-color: #c81016; 
+    box-shadow: 0 4px 12px rgba(237, 28, 36, 0.3);
+}
+
+.btn-gonder:active {
+    transform: scale(0.98);
+}
+
+
+/* Tüm Sayfalarda Ortak Olan Ana Footer */
+.ana-footer {
+    background-color: #f5f5f5;
+    padding: 40px 5% 0 5%;
+    font-family: sans-serif;
+    margin-top: 40px;
+    border-top: 1px solid #e0e0e0;
+}
+.footer-kapsayici {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+.footer-sol {
+    flex: 1;
+    min-width: 180px;
+    margin-bottom: 20px;
+}
+.footer-logo {
+    background-color: #e31e24;
+    color: white;
+    font-weight: bold;
+    font-size: 24px;
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+.sosyal-ikonlar a {
+    color: #e31e24;
+    margin-right: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.footer-linkler {
+    flex: 2;
+    display: flex;
+    justify-content: space-around;
+    min-width: 300px;
+    margin-bottom: 20px;
+}
+.sutun ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.sutun ul li {
+    margin-bottom: 8px;
+}
+.sutun ul li a {
+    color: #555;
+    text-decoration: none;
+    font-size: 13px;
+}
+.sutun ul li a:hover {
+    color: #0056a4;
+}
+
+.footer-sag {
+    flex: 1;
+    text-align: right;
+    min-width: 130px;
+}
+.guvence-muhru {
+    border: 2px dashed #aaa;
+    color: #777;
+    padding: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    font-size: 10px;
+    font-weight: bold;
+    text-align: center;
+    width: 90px;
+    height: 90px;
+    box-sizing: border-box;
+    line-height: 1.3;
+}
+
+/* Hocanın Görmek İsteyeceği En Alt Şerit */
+.hoca-telif-seridi {
+    background-color: #333333;
+    color: #ffffff;
+    text-align: center;
+    padding: 15px 20px;
+    font-size: 12px;
+    margin-top: 30px;
+    margin-left: -5.3%; /* Padding taşmasını sıfırlamak için */
+    margin-right: -5.3%;
+}
+/* --- SADECE RESİMDEN OLUŞAN BİMCELL ALANI --- */
+.bimcell-galeri-konteyner {
+    text-align: center;
+    margin: 40px auto;
+    max-width: 1200px;
+    padding: 0 20px;
+}
+
+/* Üstteki hazır logo görseli */
+.bimcell-hazir-logo {
+    max-width: 180px; /* Logonun ekrandaki büyüklüğü */
+    height: auto;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+/* Alttaki büyük kampanya afişi */
+.bimcell-hazir-afis {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 4px; /* Köşelerini hafifçe yuvarlar */
+}
+
+/* Kırmızı Detaylı Bilgi Butonu */
+.bimcell-buton-alani {
+    text-align: center;
+    margin-top: -25px; /* Butonu görselin üzerine hafifçe bindirmek için */
+    position: relative;
+    z-index: 10;
+}
+.detayli-bilgi-btn {
+    background-color: #e31e24;
+    color: white;
+    padding: 12px 40px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+    border-radius: 12px; /* Köşeleri görseldeki gibi oval yapar */
+    display: inline-block;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: background 0.2s, transform 0.2s;
+}
+.detayli-bilgi-btn:hover {
+    background-color: #b81418;
+    transform: scale(1.05); /* Üzerine gelince hafifçe büyür */
+}
+
+.iletisim-btn {
+    background-color: #e31e24; /* BİM Kırmızısı */
+    color: white !important;
+    padding: 8px 16px;
+    text-decoration: none !important;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: background 0.2s;
+    margin-left: 15px;
+}
+.iletisim-btn:hover {
+    background-color: #b81418;
+}
+header nav a {
+    transition: color 0.3s ease;
+}
+header nav a:hover {
+    color: #e31e24 !important; /* Bim kırmızısı ile vurgula */
+}
+.yukari-cik {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #e31e24;
+    color: white !important;
+    padding: 10px 15px;
+    border-radius: 50%;
+    text-decoration: none !important;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    z-index: 9999; /* Bu satır en üstte durmasını sağlar */
+    cursor: pointer;
+}
+/* Logo Kapsayıcısı ve Link */
+.logo-link {
+    display: inline-block;
+    background-color: #e31e24; /* BİM Kırmızısı */
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+
+/* Logonun üzerine gelince hafif büyüme efekti */
+.logo-link:hover {
+    transform: scale(1.05);
+}
+
+.bim-logo {
+    height: 40px; /* Boyutunu kendine göre ayarla */
+    vertical-align: middle;
+}
+
+
+
+/* Header yani o mavi olan yerleri açık gri yapalım */
+header, .ana-header {
+    background-color: #e0e0e0; /* Çok şık bir açık gri */
+    border-bottom: 3px solid #e31e24; /* BİM Kırmızısı yine vurgulu kalsın */
+}
+
+/* Linklerin görünürlüğü için yazı rengini koyu yapalım */
+header a {
+    color: #333333 !important; /* Açık gri zemin üzerinde koyu yazı daha iyi okunur */
+}
+
+
+/* Başlıkların rengini değiştirmek için (h1, h2, h3 için) */
+h1, h2, h3 {
+    color: #888888 !important; /* Bu kod açık gri yapar */
+}
+
+/* Eğer linklerinde (menüde) mavi varsa onu değiştirmek için */
+a {
+    color: #888888 !important; 
+}
+/* Menü linklerinin normal hali */
+header nav a {
+    color: #333333; /* Koyu gri yazı */
+    transition: 0.3s; /* Geçişin yumuşak olması için */
+    padding: 10px;
+    text-decoration: none;
+}
+
+/* Mouse üzerine geldiğindeki yeni efekt */
+header nav a:hover {
+    background-color: #d1d1d1; /* Hafif koyu bir gri arka plan */
+    color: #e31e24; /* Yazı rengi BİM kırmızısına dönsün */
+    border-radius: 5px; /* Köşeleri hafif yuvarlatır */
+}
+header nav a:hover {
+    background-color: #d1d1d1 !important; 
+    color: #e31e24 !important;
+    border-radius: 5px !important;
+    transition: 0.3s !important;
+}
+/* O inatçı mavi kutuyu iptal ediyoruz */
+.aktif, .active {
+    background-color: transparent !important; /* Arka planı şeffaf yap */
+    color: #333333 !important;                /* Yazıyı koyu gri yap */
+    border: none !important;                 /* Varsa çerçeveyi kaldır */
+}
+
+/* Üzerine gelince de artık mavi olmasın, istediğin efekt olsun */
+header nav a:hover {
+    background-color: #d1d1d1 !important; /* Hafif gri */
+    color: #e31e24 !important;           /* Kırmızı yazı */
+}
+/* Sadece bim-banner kimliğine sahip alanı gri yapar */
+#bim-banner {
+    background-color: #aeb6bf !important; /* Gri arka plan */
+    padding: 50px 20px;
+    background-image: none !important;    /* Eğer resim varsa onu kaldırır */
+}
+
+/* Sadece bu alanın içindeki yazıları beyaz yapar */
+#bim-banner h1, #bim-banner p {
+    color: #ffffff !important;
+}
+/* Bu kod, o mavi filtreyi kaldırıp yerine gri zemin ve beyaz yazı koyar */
+.hero-overlay {
+    background-color: #aeb6bf !important; /* İstediğin gri tonu */
+    background-image: none !important;    /* Varsa o mavi filtreyi tamamen siler */
+    position: relative;                   /* Görünümü sabitlemek için */
+    padding: 40px;                        /* Yazıların etrafındaki boşluğu ayarlar */
+    text-align: center;                   /* Yazıları ortalar */
+}
+
+/* Başlık ve yazıları beyaz yapıyoruz */
+.hero-overlay h2, .hero-overlay p {
+    color: #ffffff !important;            /* Yazılar bembeyaz oldu */
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3); /* Yazıların okunması için hafif gölge */
+}
+
+/* Butonun kırmızı kalmasını sağlıyoruz */
+.hero-buton {
+    background-color: #e31e24 !important;
+    color: #ffffff !important;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+
+/* 2. Mavi alanın arka planını gri yap ve kutuyu hizala */
+.hero-alan {
+    background-color: #aeb6bf !important; /* İstediğin modern gri */
+    padding: 60px 20px !important;       /* Alanı ferahlatır */
+    margin: 0 !important;
+    text-align: center;
+}
+
+/* 3. Yazıları beyaz ve okunaklı yap */
+.hero-overlay h2, .hero-overlay p {
+    color: #ffffff !important;           /* Yazılar bembeyaz */
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+/* 4. Butonun kırmızılığını koru */
+.hero-buton {
+    background-color: #e31e24 !important;
+    color: white !important;
+    display: inline-block;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+}
